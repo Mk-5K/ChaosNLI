@@ -1,0 +1,4 @@
+task_type,total_tasks,avg_agree_ratio,avg_entropy,high_risk_tasks,high_risk_rate,tie_tasks,pass_tasks,rework_tasks,reject_tasks
+nli_mnli_m,1599,0.6507,1.0718,1310,0.8193,14,289,1117,193
+nli_snli,1514,0.7546,0.798,832,0.5495,14,682,775,57
+nli_alphanli,1532,0.8812,0.4143,328,0.2141,8,1204,320,8
