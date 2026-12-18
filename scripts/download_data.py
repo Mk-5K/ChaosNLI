@@ -6,11 +6,11 @@ import os
 from pathlib import Path
 import tempfile
 from urllib.error import URLError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 
 REVISION = "eb7cc18dbfa0f161d93a2b22c7856ca0faafcf2b"
-BASE_URL = "https://huggingface.co/datasets/earino/chaosnli/resolve/" + REVISION + "/raw/"
+BASE_URL = "https://hf-mirror.com/datasets/earino/chaosnli/resolve/" + REVISION + "/raw/"
 CHECKSUMS = {
     "README.txt": "b02af8460b221a1a1a629da0d528a87e820a7d76f2772599360608e51de50f1b",
     "chaosNLI_snli.jsonl": "99f9015ddda7d85f66a087452bc30d53974314fe27e7d589e2f41ad44bd509c1",
@@ -27,8 +27,16 @@ def download_data(output_dir):
         if destination.is_file() and hashlib.sha256(destination.read_bytes()).hexdigest() == checksum:
             print("Verified", destination)
             continue
-        with urlopen(BASE_URL + filename, timeout=60) as response:
+        req = Request(
+            BASE_URL + filename,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"},
+        )
+        with urlopen(req, timeout=60) as response:
             content = response.read()
+
+        if hashlib.sha256(content).hexdigest() != checksum:
+            raise ValueError("Checksum mismatch for " + filename)
+
         if hashlib.sha256(content).hexdigest() != checksum:
             raise ValueError("Checksum mismatch for " + filename)
         temporary_path = None
